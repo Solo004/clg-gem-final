@@ -1,0 +1,6 @@
+{
+  "name": "ClassRescue",
+  "description": "AI-powered smart college timetable management, conflict detection, and disruption rescheduling system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
