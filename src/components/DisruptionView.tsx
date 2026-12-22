@@ -209,83 +209,85 @@ export function DisruptionView({
   return (
     <div className="space-y-6">
       {/* Input Card */}
-      <section className="bg-white border border-[#DCE3EE] rounded-lg p-5 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+      <section className="bg-white border border-[#E5E7EB] rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+        <div className="bg-[#8A3A3A] px-5 py-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-display font-semibold text-[#14284B] text-lg">
+            <h2 className="font-display font-semibold text-white text-[15px]">
               AI Disruption Reporting
             </h2>
-            <p className="text-sm text-[#475569] mt-0.5">
-              Describe what changed in everyday language. AI extracts the structured disruption; the deterministic scheduling engine validates all conflicts.
+            <p className="text-[11px] text-white/80 mt-0.5">
+              Describe what changed in everyday language. AI extracts the disruption; the scheduling engine validates all conflicts.
             </p>
           </div>
-          <span className="text-xs text-[#64748B] whitespace-nowrap shrink-0">
-            {state.aiConfigured ? 'Gemini parser enabled' : 'Fallback parser active'}
+          <span className="inline-block bg-[#E5C567] text-[#111827] text-[10px] font-bold tracking-[0.06em] uppercase px-2 py-0.5 rounded whitespace-nowrap shrink-0">
+            {state.aiConfigured ? 'Gemini Enabled' : 'Fallback Parser'}
           </span>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <label htmlFor="disruption-textarea" className="block text-xs font-medium text-[#334155]">
-            Disruption Description
-          </label>
-          <textarea
-            id="disruption-textarea"
-            rows={3}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder='Example: "Patil sir is on leave after 11." or "Lab 2 computers are down today."'
-            className="w-full px-3.5 py-3 text-sm bg-[#F8FAFC] border border-[#CBD5E1] rounded-md text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:bg-white focus:border-[#14284B] focus:ring-2 focus:ring-[#14284B]/15 resize-y"
-          />
+        <div className="p-5 sm:p-6">
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <label htmlFor="disruption-textarea" className="block text-xs font-semibold text-[#374151]">
+              Disruption Description
+            </label>
+            <textarea
+              id="disruption-textarea"
+              rows={3}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder='Example: "Patil sir is on leave after 11." or "Lab 2 computers are down today."'
+              className="w-full px-3.5 py-3 text-sm bg-[#F9FAFB] border border-[#D1D5DB] rounded-md text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:border-[#8A3A3A] focus:ring-2 focus:ring-[#8A3A3A]/15 resize-y"
+            />
 
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs text-[#64748B] mr-1">Examples:</span>
-              {EXAMPLE_PROMPTS.map((prompt) => (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs text-[#6B7280] mr-1">Examples:</span>
+                {EXAMPLE_PROMPTS.map((prompt) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    onClick={() => {
+                      setMessage(prompt);
+                      setError(null);
+                    }}
+                    className="px-2.5 py-1 text-xs border border-[#8A3A3A]/30 bg-white hover:bg-[#FBF6F6] hover:border-[#8A3A3A] text-[#8A3A3A] font-medium rounded-md transition-colors cursor-pointer"
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-end">
                 <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => {
-                    setMessage(prompt);
-                    setError(null);
-                  }}
-                  className="px-2.5 py-1 text-xs border border-[#DCE3EE] bg-[#F8FAFC] hover:bg-[#EFF6FF] hover:border-[#93C5FD] text-[#334155] rounded transition-colors"
+                  type="submit"
+                  disabled={isAnalyzing || !message.trim()}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#8A3A3A] hover:bg-[#722F2F] disabled:opacity-50 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  {prompt}
+                  {isAnalyzing ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                      <span>Analyzing…</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4" aria-hidden="true" />
+                      <span>Analyze Problem</span>
+                    </>
+                  )}
                 </button>
-              ))}
+              </div>
             </div>
+          </form>
 
-            <div className="flex items-center justify-end">
-              <button
-                type="submit"
-                disabled={isAnalyzing || !message.trim()}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#14284B] hover:bg-[#1D3766] disabled:opacity-50 rounded-md transition-colors whitespace-nowrap shrink-0"
-              >
-                {isAnalyzing ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                    <span>Analyzing…</span>
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="w-4 h-4" aria-hidden="true" />
-                    <span>Analyze Problem</span>
-                  </>
-                )}
-              </button>
+          {error && (
+            <div
+              role="alert"
+              className="mt-4 p-3.5 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-sm text-[#991B1B] flex items-start gap-2.5"
+            >
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{error}</span>
             </div>
-          </div>
-        </form>
-
-        {error && (
-          <div
-            role="alert"
-            className="mt-4 p-3.5 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-sm text-[#991B1B] flex items-start gap-2.5"
-          >
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-            <span>{error}</span>
-          </div>
-        )}
+          )}
+        </div>
       </section>
 
       {/* Post-Apply Confirmation & Auto-Generated Notification */}
@@ -370,12 +372,12 @@ export function DisruptionView({
                       aria-hidden="true"
                     />
                     <div>
-                      <h3 className="font-display font-semibold text-[#14284B] text-base">
+                      <h3 className="font-display font-semibold text-[#8A3A3A] text-base">
                         Availability Update: {analysis.plan.availabilityUpdate.resourceName}
                       </h3>
-                      <p className="text-xs text-[#64748B] mt-0.5">
+                      <p className="text-xs text-[#6B7280] mt-0.5">
                         Parsed via{' '}
-                        <span className="font-medium text-[#334155]">{analysis.parserModel}</span>
+                        <span className="font-medium text-[#374151]">{analysis.parserModel}</span>
                         <span aria-hidden="true"> · </span>
                         Window:{' '}
                         <span className="font-mono tabular-nums">
@@ -390,13 +392,13 @@ export function DisruptionView({
                   <StatusBadge status="Available" />
                 </div>
 
-                <p className="text-sm text-[#334155] leading-relaxed">
+                <p className="text-sm text-[#374151] leading-relaxed">
                   {analysis.plan.summaryMessage}
                 </p>
 
                 {analysis.plan.availabilityUpdate.scheduledClassesForResource.length > 0 && (
-                  <div className="text-xs text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] rounded-md p-3.5 space-y-1.5">
-                    <div className="font-semibold text-[#14284B]">
+                  <div className="text-xs text-[#4B5563] bg-[#F9FAFB] border border-[#E5E7EB] rounded-md p-3.5 space-y-1.5">
+                    <div className="font-semibold text-[#8A3A3A]">
                       Currently Assigned Sessions (Preserved)
                     </div>
                     {analysis.plan.availabilityUpdate.scheduledClassesForResource.map((cls) => (
@@ -430,7 +432,7 @@ export function DisruptionView({
                         type="button"
                         disabled={isApplying}
                         onClick={() => void handleRestoreAvailability(false)}
-                        className="px-4 py-2 text-xs font-medium text-white bg-[#15803D] hover:bg-[#166534] rounded-md transition-colors disabled:opacity-50"
+                        className="px-4 py-2 text-xs font-medium text-white bg-[#15803D] hover:bg-[#166534] rounded-md transition-colors disabled:opacity-50 cursor-pointer"
                       >
                         {isApplying ? 'Updating…' : 'Restore Availability (Clear Outage/Leave)'}
                       </button>
@@ -440,7 +442,7 @@ export function DisruptionView({
                         type="button"
                         disabled={isApplying}
                         onClick={() => void handleRestoreAvailability(true)}
-                        className="px-4 py-2 text-xs font-medium text-white bg-[#14284B] hover:bg-[#1D3766] rounded-md transition-colors disabled:opacity-50"
+                        className="px-4 py-2 text-xs font-medium text-white bg-[#8A3A3A] hover:bg-[#722F2F] rounded-md transition-colors disabled:opacity-50 cursor-pointer"
                       >
                         {isApplying
                           ? 'Saving…'
@@ -460,10 +462,10 @@ export function DisruptionView({
               <div className="flex items-start gap-3">
                 <HelpCircle className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="font-display font-semibold text-[#14284B] text-base">
+                  <h3 className="font-display font-semibold text-[#8A3A3A] text-base">
                     Clarification Required
                   </h3>
-                  <p className="text-sm text-[#334155] mt-1">{analysis.plan.summaryMessage}</p>
+                  <p className="text-sm text-[#374151] mt-1">{analysis.plan.summaryMessage}</p>
                 </div>
               </div>
               {analysis.plan.parsed.clarificationOptions &&
@@ -483,7 +485,7 @@ export function DisruptionView({
                           setMessage(opt);
                           void runAnalysis(opt);
                         }}
-                        className="px-3 py-1.5 text-xs font-medium text-[#14284B] bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#14284B] hover:bg-[#EFF6FF] rounded-md transition-colors"
+                        className="px-3 py-1.5 text-xs font-medium text-[#8A3A3A] bg-white border border-[#8A3A3A]/40 hover:border-[#8A3A3A] hover:bg-[#FBF6F6] rounded-md transition-colors cursor-pointer"
                       >
                         {opt}
                       </button>
@@ -497,16 +499,16 @@ export function DisruptionView({
           {analysis.plan.overallStatus !== 'needs_clarification' &&
             analysis.plan.overallStatus !== 'no_disruption' &&
             analysis.plan.overallStatus !== 'availability_update' && (
-            <section className="bg-white border border-[#DCE3EE] rounded-lg p-5 sm:p-6 space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
+            <section className="bg-white border border-[#E5E7EB] rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+              <div className="bg-[#8A3A3A] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-display font-semibold text-[#14284B] text-base">
+                  <h3 className="font-display font-semibold text-white text-[15px]">
                     {analysis.plan.parsed.intent === 'reschedule'
                       ? '1. Detected Reschedule Request'
                       : '1. Detected Problem'}
                   </h3>
-                  <p className="text-xs text-[#64748B] mt-0.5">
-                    Parsed via <span className="font-medium text-[#334155]">{analysis.parserModel}</span>
+                  <p className="text-[11px] text-white/80 mt-0.5">
+                    Parsed via <span className="font-medium text-white">{analysis.parserModel}</span>
                     <span aria-hidden="true"> · </span>
                     Verified independently against live timetable constraints
                   </p>
@@ -514,68 +516,70 @@ export function DisruptionView({
                 <button
                   type="button"
                   onClick={() => setShowJson((v) => !v)}
-                  className="text-xs font-medium text-[#14284B] hover:underline whitespace-nowrap"
+                  className="px-2.5 py-1 text-xs font-medium text-white border border-white/40 hover:bg-white/15 rounded-md transition-colors whitespace-nowrap cursor-pointer"
                 >
                   {showJson ? 'Hide structured JSON' : 'Show structured JSON'}
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-[#EEF2F6]">
-                <div>
-                  <span className="text-xs text-[#64748B]">
-                    {analysis.plan.parsed.intent === 'reschedule'
-                      ? 'Target Session'
-                      : 'Unavailable Resource'}
-                  </span>
-                  <div className="text-sm font-semibold text-[#111827] mt-0.5">
-                    {analysis.plan.parsed.resource}
+              <div className="p-5 sm:p-6 space-y-4">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div>
+                    <span className="text-xs text-[#6B7280]">
+                      {analysis.plan.parsed.intent === 'reschedule'
+                        ? 'Target Session'
+                        : 'Unavailable Resource'}
+                    </span>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">
+                      {analysis.plan.parsed.resource}
+                    </div>
+                  </div>
+                  <div>
+                    <span className="text-xs text-[#6B7280]">Resource Type</span>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5 capitalize">
+                      {analysis.plan.parsed.resourceType}
+                    </div>
+                  </div>
+                  <div>
+                    <span className="text-xs text-[#6B7280]">Affected Period</span>
+                    <div className="text-sm font-mono font-medium text-[#111827] tabular-nums mt-0.5">
+                      {formatSlot12h(
+                        analysis.plan.parsed.unavailableFrom,
+                        analysis.plan.parsed.unavailableUntil,
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <span className="text-xs text-[#6B7280]">Disruption Reason</span>
+                    <div className="text-sm font-semibold text-[#111827] mt-0.5">
+                      {analysis.plan.parsed.reason}
+                    </div>
                   </div>
                 </div>
-                <div>
-                  <span className="text-xs text-[#64748B]">Resource Type</span>
-                  <div className="text-sm font-semibold text-[#111827] mt-0.5 capitalize">
-                    {analysis.plan.parsed.resourceType}
-                  </div>
-                </div>
-                <div>
-                  <span className="text-xs text-[#64748B]">Affected Period</span>
-                  <div className="text-sm font-mono font-medium text-[#111827] tabular-nums mt-0.5">
-                    {formatSlot12h(
-                      analysis.plan.parsed.unavailableFrom,
-                      analysis.plan.parsed.unavailableUntil,
+
+                {showJson && (
+                  <pre className="p-3.5 rounded-md bg-[#111827] text-[#E5E7EB] text-xs font-mono overflow-x-auto leading-relaxed">
+                    {JSON.stringify(
+                      {
+                        resource: analysis.plan.parsed.resource,
+                        resourceType: analysis.plan.parsed.resourceType,
+                        unavailableFrom: analysis.plan.parsed.unavailableFrom,
+                        unavailableUntil: analysis.plan.parsed.unavailableUntil,
+                        reason: analysis.plan.parsed.reason,
+                        affectedClasses: analysis.plan.parsed.affectedClasses,
+                      },
+                      null,
+                      2,
                     )}
+                  </pre>
+                )}
+
+                {analysis.plan.overallStatus === 'no_impact' && (
+                  <div className="p-3.5 rounded-md bg-[#F0FDF4] border border-[#BBF7D0] text-sm text-[#166534]">
+                    {analysis.plan.summaryMessage}
                   </div>
-                </div>
-                <div>
-                  <span className="text-xs text-[#64748B]">Disruption Reason</span>
-                  <div className="text-sm font-semibold text-[#111827] mt-0.5">
-                    {analysis.plan.parsed.reason}
-                  </div>
-                </div>
+                )}
               </div>
-
-              {showJson && (
-                <pre className="p-3.5 rounded-md bg-[#0F172A] text-[#E2E8F0] text-xs font-mono overflow-x-auto leading-relaxed">
-                  {JSON.stringify(
-                    {
-                      resource: analysis.plan.parsed.resource,
-                      resourceType: analysis.plan.parsed.resourceType,
-                      unavailableFrom: analysis.plan.parsed.unavailableFrom,
-                      unavailableUntil: analysis.plan.parsed.unavailableUntil,
-                      reason: analysis.plan.parsed.reason,
-                      affectedClasses: analysis.plan.parsed.affectedClasses,
-                    },
-                    null,
-                    2,
-                  )}
-                </pre>
-              )}
-
-              {analysis.plan.overallStatus === 'no_impact' && (
-                <div className="p-3.5 rounded-md bg-[#F0FDF4] border border-[#BBF7D0] text-sm text-[#166534]">
-                  {analysis.plan.summaryMessage}
-                </div>
-              )}
             </section>
           )}
 
@@ -587,15 +591,15 @@ export function DisruptionView({
             return (
               <section
                 key={ap.entry.id}
-                className="bg-white border border-[#DCE3EE] rounded-lg overflow-hidden"
+                className="bg-white border border-[#E5E7EB] rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.04)]"
               >
-                <div className="px-5 py-4 border-b border-[#E2E8F0] bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-3">
+                <div className="px-5 py-3.5 border-b border-[#E5E7EB] bg-[#FBF6F6] flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 className="font-display font-semibold text-[#14284B] text-[15px]">
+                    <h3 className="font-display font-semibold text-[#8A3A3A] text-[15px]">
                       {planIdx === 0 ? '2. Affected Class: ' : 'Affected Class: '}
                       {ap.entry.className} {ap.entry.subjectName}
                     </h3>
-                    <p className="text-xs text-[#475569] mt-0.5 font-mono tabular-nums">
+                    <p className="text-xs text-[#4B5563] mt-0.5 font-mono tabular-nums">
                       {formatSlot12h(ap.entry.startTime, ap.entry.endTime)} · Current Faculty:{' '}
                       {ap.entry.facultyName} · Current Room: {ap.entry.roomName} ({ap.entry.subjectType})
                     </p>
@@ -662,7 +666,7 @@ export function DisruptionView({
                                         [ap.entry.id]: cand,
                                       }))
                                     }
-                                    className="accent-[#14284B]"
+                                    className="accent-[#8A3A3A]"
                                   />
                                 </td>
                                 <td className="py-3 px-3 whitespace-nowrap font-medium text-[#111827]">
@@ -696,12 +700,12 @@ export function DisruptionView({
 
                   {/* Optional Time-Shift Alternative (strictly separated from same-slot!) */}
                   {ap.timeShiftCandidates.length > 0 && (
-                    <div className="p-4 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] space-y-3">
+                    <div className="p-4 rounded-md bg-[#F9FAFB] border border-[#D1D5DB] space-y-3">
                       <div>
-                        <h4 className="text-xs font-semibold text-[#14284B]">
+                        <h4 className="text-xs font-semibold text-[#8A3A3A]">
                           Optional Time-Shift Alternative (Different Hour)
                         </h4>
-                        <p className="text-xs text-[#64748B] mt-0.5">
+                        <p className="text-xs text-[#6B7280] mt-0.5">
                           No laboratory is free at {formatSlotShort(ap.entry.startTime, ap.entry.endTime)}, so ClassRescue will never assign Lab 1 there. If you choose to move the session to a different hour, the option below passes all conflict rules:
                         </p>
                       </div>
@@ -713,8 +717,8 @@ export function DisruptionView({
                               key={cand.id}
                               className={`flex items-start gap-3 p-3 rounded-md border cursor-pointer transition-colors ${
                                 isSelected
-                                  ? 'bg-[#EFF6FF] border-[#14284B]'
-                                  : 'bg-white border-[#DCE3EE] hover:border-[#94A3B8]'
+                                  ? 'bg-[#FBF6F6] border-[#8A3A3A]'
+                                  : 'bg-white border-[#E5E7EB] hover:border-[#9CA3AF]'
                               }`}
                             >
                               <input
@@ -727,14 +731,14 @@ export function DisruptionView({
                                     [ap.entry.id]: cand,
                                   }))
                                 }
-                                className="mt-1 accent-[#14284B]"
+                                className="mt-1 accent-[#8A3A3A]"
                               />
                               <div className="text-xs space-y-0.5">
-                                <div className="font-semibold text-[#14284B]">
+                                <div className="font-semibold text-[#8A3A3A]">
                                   Shift to {formatSlot12h(cand.proposedStartTime, cand.proposedEndTime)} in{' '}
                                   {cand.proposedRoomName} (Faculty: {cand.proposedFacultyName})
                                 </div>
-                                <div className="text-[#475569]">{cand.reason}</div>
+                                <div className="text-[#4B5563]">{cand.reason}</div>
                               </div>
                             </label>
                           );
@@ -768,8 +772,8 @@ export function DisruptionView({
 
           {/* Action Footer */}
           {analysis.plan.affectedPlans.length > 0 && !hasApplied && (
-            <section className="bg-white border border-[#DCE3EE] rounded-lg p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div className="text-xs text-[#475569]">
+            <section className="bg-white border border-[#E5E7EB] rounded-lg p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+              <div className="text-xs text-[#4B5563]">
                 Every change is re-validated independently by the backend before writing to the SQLite database.
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -779,7 +783,7 @@ export function DisruptionView({
                     type="button"
                     disabled={isApplying}
                     onClick={() => void handleAcknowledgeUnresolved()}
-                    className="px-4 py-2.5 text-xs sm:text-sm font-medium text-[#8C2332] bg-[#FEF2F2] border border-[#FECACA] hover:bg-[#FEE2E2] rounded-md transition-colors disabled:opacity-50 whitespace-nowrap"
+                    className="px-4 py-2.5 text-xs sm:text-sm font-medium text-[#8A3A3A] bg-white border border-[#8A3A3A] hover:bg-[#FBF6F6] rounded-md transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
                   >
                     Flag Unresolved &amp; Draft Alert
                   </button>
@@ -789,7 +793,7 @@ export function DisruptionView({
                   type="button"
                   disabled={isApplying || selectedCount === 0}
                   onClick={() => void handleApplyChanges()}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-medium text-white bg-[#14284B] hover:bg-[#1D3766] disabled:opacity-50 rounded-md transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-medium text-white bg-[#8A3A3A] hover:bg-[#722F2F] disabled:opacity-50 rounded-md transition-colors whitespace-nowrap cursor-pointer"
                 >
                   {isApplying ? (
                     <>

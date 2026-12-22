@@ -50,22 +50,22 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
   return (
     <div className="space-y-5">
       {/* Filter Toolbar */}
-      <section className="bg-white border border-[#DCE3EE] rounded-lg p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <section className="bg-white border border-[#E5E7EB] rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+        <div className="bg-[#8A3A3A] px-5 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
           <div>
-            <h2 className="font-display font-semibold text-[#14284B] text-base">
+            <h2 className="font-display font-semibold text-white text-[15px]">
               Daily Lecture &amp; Laboratory Schedule
             </h2>
-            <p className="text-xs text-[#64748B] mt-0.5">
-              Showing <span className="font-mono font-medium tabular-nums text-[#1E293B]">{filtered.length}</span> of{' '}
-              <span className="font-mono font-medium tabular-nums text-[#1E293B]">{state.timetable.length}</span> scheduled sessions
+            <p className="text-[11px] text-white/80 mt-0.5">
+              Showing <span className="font-mono font-medium tabular-nums text-white">{filtered.length}</span> of{' '}
+              <span className="font-mono font-medium tabular-nums text-white">{state.timetable.length}</span> scheduled sessions
             </p>
           </div>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#14284B] hover:underline whitespace-nowrap shrink-0 self-start md:self-auto"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-white border border-white/40 hover:bg-white/15 rounded-md transition-colors whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Clear filters</span>
@@ -73,111 +73,113 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <div className="relative lg:col-span-2">
-            <label htmlFor="timetable-search" className="sr-only">
-              Search timetable
+        <div className="p-4 sm:p-5 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div className="relative lg:col-span-2">
+              <label htmlFor="timetable-search" className="sr-only">
+                Search timetable
+              </label>
+              <Search
+                className="w-4 h-4 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                id="timetable-search"
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search subject, faculty, class, or room…"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-[#F9FAFB] border border-[#D1D5DB] rounded-md text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:border-[#8A3A3A] focus:ring-2 focus:ring-[#8A3A3A]/15"
+              />
+            </div>
+
+            <label className="sr-only" htmlFor="filter-class">
+              Filter by class
             </label>
-            <Search
-              className="w-4 h-4 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              id="timetable-search"
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search subject, faculty, class, or room…"
-              className="w-full pl-9 pr-3 py-2 text-sm bg-[#F8FAFC] border border-[#CBD5E1] rounded-md text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:bg-white focus:border-[#14284B] focus:ring-2 focus:ring-[#14284B]/15"
-            />
+            <select
+              id="filter-class"
+              value={classFilter}
+              onChange={(e) => setClassFilter(e.target.value)}
+              className="px-3 py-2 text-sm bg-[#F9FAFB] border border-[#D1D5DB] rounded-md text-[#1F2937] focus:outline-none focus:border-[#8A3A3A]"
+            >
+              <option value="all">All Classes</option>
+              {state.classes.map((c) => (
+                <option key={c.id} value={c.name}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+
+            <label className="sr-only" htmlFor="filter-faculty">
+              Filter by faculty
+            </label>
+            <select
+              id="filter-faculty"
+              value={facultyFilter}
+              onChange={(e) => setFacultyFilter(e.target.value)}
+              className="px-3 py-2 text-sm bg-[#F9FAFB] border border-[#D1D5DB] rounded-md text-[#1F2937] focus:outline-none focus:border-[#8A3A3A]"
+            >
+              <option value="all">All Faculty</option>
+              {state.faculty.map((f) => (
+                <option key={f.id} value={f.name}>
+                  {f.displayName}
+                </option>
+              ))}
+            </select>
+
+            <label className="sr-only" htmlFor="filter-room">
+              Filter by room
+            </label>
+            <select
+              id="filter-room"
+              value={roomFilter}
+              onChange={(e) => setRoomFilter(e.target.value)}
+              className="px-3 py-2 text-sm bg-[#F9FAFB] border border-[#D1D5DB] rounded-md text-[#1F2937] focus:outline-none focus:border-[#8A3A3A]"
+            >
+              <option value="all">All Rooms &amp; Labs</option>
+              {state.rooms.map((r) => (
+                <option key={r.id} value={r.name}>
+                  {r.name}
+                </option>
+              ))}
+            </select>
           </div>
 
-          <label className="sr-only" htmlFor="filter-class">
-            Filter by class
-          </label>
-          <select
-            id="filter-class"
-            value={classFilter}
-            onChange={(e) => setClassFilter(e.target.value)}
-            className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#CBD5E1] rounded-md text-[#1E293B] focus:outline-none focus:border-[#14284B]"
-          >
-            <option value="all">All Classes</option>
-            {state.classes.map((c) => (
-              <option key={c.id} value={c.name}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-
-          <label className="sr-only" htmlFor="filter-faculty">
-            Filter by faculty
-          </label>
-          <select
-            id="filter-faculty"
-            value={facultyFilter}
-            onChange={(e) => setFacultyFilter(e.target.value)}
-            className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#CBD5E1] rounded-md text-[#1E293B] focus:outline-none focus:border-[#14284B]"
-          >
-            <option value="all">All Faculty</option>
-            {state.faculty.map((f) => (
-              <option key={f.id} value={f.name}>
-                {f.displayName}
-              </option>
-            ))}
-          </select>
-
-          <label className="sr-only" htmlFor="filter-room">
-            Filter by room
-          </label>
-          <select
-            id="filter-room"
-            value={roomFilter}
-            onChange={(e) => setRoomFilter(e.target.value)}
-            className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#CBD5E1] rounded-md text-[#1E293B] focus:outline-none focus:border-[#14284B]"
-          >
-            <option value="all">All Rooms &amp; Labs</option>
-            {state.rooms.map((r) => (
-              <option key={r.id} value={r.name}>
-                {r.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Status Segmented Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-1" role="group" aria-label="Filter by status">
-          {(['all', 'Scheduled', 'Modified', 'Conflict'] as const).map((status) => {
-            const active = statusFilter === status;
-            return (
-              <button
-                key={status}
-                type="button"
-                onClick={() => setStatusFilter(status)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap ${
-                  active
-                    ? 'bg-[#14284B] text-white border-[#14284B]'
-                    : 'bg-white text-[#475569] border-[#DCE3EE] hover:bg-[#F8FAFC] hover:text-[#111827]'
-                }`}
-              >
-                {status === 'all' ? 'All Statuses' : status}
-              </button>
-            );
-          })}
+          {/* Status Segmented Tabs */}
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by status">
+            {(['all', 'Scheduled', 'Modified', 'Conflict'] as const).map((status) => {
+              const active = statusFilter === status;
+              return (
+                <button
+                  key={status}
+                  type="button"
+                  onClick={() => setStatusFilter(status)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap cursor-pointer ${
+                    active
+                      ? 'bg-[#8A3A3A] text-white border-[#8A3A3A]'
+                      : 'bg-white text-[#4B5563] border-[#D1D5DB] hover:bg-[#FBF6F6] hover:text-[#8A3A3A] hover:border-[#8A3A3A]/50'
+                  }`}
+                >
+                  {status === 'all' ? 'All Statuses' : status}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* Main Timetable Table */}
-      <section className="bg-white border border-[#DCE3EE] rounded-lg overflow-hidden">
+      <section className="bg-white border border-[#E5E7EB] rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
         {filtered.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-sm font-medium text-[#334155]">No matching timetable entries found.</p>
-            <p className="text-xs text-[#64748B] mt-1">
+            <p className="text-sm font-medium text-[#374151]">No matching timetable entries found.</p>
+            <p className="text-xs text-[#6B7280] mt-1">
               Adjust your search term or reset the active filters to view all scheduled sessions.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 px-4 py-2 text-xs font-medium text-white bg-[#14284B] rounded-md hover:bg-[#1D3766] transition-colors"
+              className="mt-4 px-4 py-2 text-xs font-medium text-white bg-[#8A3A3A] rounded-md hover:bg-[#722F2F] transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -186,7 +188,7 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse min-w-[760px]">
               <thead>
-                <tr className="border-b border-[#DCE3EE] bg-[#F8FAFC] text-xs font-semibold text-[#475569]">
+                <tr className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-xs font-semibold text-[#4B5563]">
                   <th className="py-3 px-4">Time</th>
                   <th className="py-3 px-4">Class</th>
                   <th className="py-3 px-4">Subject</th>
@@ -220,12 +222,12 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
                           </div>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 font-medium text-[#14284B] whitespace-nowrap">
+                      <td className="py-3.5 px-4 font-semibold text-[#8A3A3A] whitespace-nowrap">
                         {entry.className}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <div className="font-medium text-[#1E293B]">{entry.subjectName}</div>
-                        <div className="text-[11px] text-[#64748B] capitalize">{entry.subjectType}</div>
+                        <div className="font-medium text-[#1F2937]">{entry.subjectName}</div>
+                        <div className="text-[11px] text-[#6B7280] capitalize">{entry.subjectType}</div>
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="text-[#111827] font-medium">{entry.facultyName}</div>
@@ -246,7 +248,7 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <StatusBadge status={entry.status} />
                         {entry.changeNote && (
-                          <p className="text-[11px] text-[#64748B] mt-1 max-w-[240px] truncate" title={entry.changeNote}>
+                          <p className="text-[11px] text-[#6B7280] mt-1 max-w-[240px] truncate" title={entry.changeNote}>
                             {entry.changeNote}
                           </p>
                         )}
@@ -256,7 +258,7 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
                           <button
                             type="button"
                             onClick={() => setSelectedEntry(entry)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#14284B] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] rounded transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#8A3A3A] border border-[#8A3A3A]/50 bg-white hover:bg-[#FBF6F6] rounded-md transition-colors cursor-pointer"
                           >
                             <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Details</span>
@@ -296,19 +298,19 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
 
       {/* Detail Modal */}
       {selectedEntry && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C1A33]/50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/50">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="detail-modal-title"
-            className="w-full max-w-lg bg-white border border-[#DCE3EE] rounded-lg shadow-xl overflow-hidden"
+            className="w-full max-w-lg bg-white border border-[#E5E7EB] rounded-lg shadow-xl overflow-hidden"
           >
-            <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between gap-3">
+            <div className="bg-[#8A3A3A] px-5 py-3.5 flex items-center justify-between gap-3">
               <div>
-                <h3 id="detail-modal-title" className="font-display font-semibold text-[#14284B] text-base">
+                <h3 id="detail-modal-title" className="font-display font-semibold text-white text-base">
                   {selectedEntry.className} — {selectedEntry.subjectName}
                 </h3>
-                <p className="text-xs text-[#64748B] font-mono tabular-nums mt-0.5">
+                <p className="text-xs text-white/80 font-mono tabular-nums mt-0.5">
                   {formatSlot12h(selectedEntry.startTime, selectedEntry.endTime)}
                 </p>
               </div>
@@ -316,7 +318,7 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
                 type="button"
                 onClick={() => setSelectedEntry(null)}
                 aria-label="Close session details"
-                className="p-1.5 rounded text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#111827]"
+                className="p-1.5 rounded text-white/85 hover:bg-white/15 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -324,13 +326,13 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
 
             <div className="p-5 space-y-4 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-[#64748B]">Current Status</span>
+                <span className="text-[#6B7280]">Current Status</span>
                 <StatusBadge status={selectedEntry.status} />
               </div>
 
-              <div className="grid grid-cols-2 gap-4 pt-2 border-t border-[#EEF2F6]">
+              <div className="grid grid-cols-2 gap-4 pt-2 border-t border-[#F3F4F6]">
                 <div>
-                  <span className="text-xs text-[#64748B]">Assigned Faculty</span>
+                  <span className="text-xs text-[#6B7280]">Assigned Faculty</span>
                   <div className="font-medium text-[#111827] mt-0.5">{selectedEntry.facultyName}</div>
                   {selectedEntry.originalFacultyName &&
                     selectedEntry.originalFacultyName !== selectedEntry.facultyName && (
@@ -340,7 +342,7 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
                     )}
                 </div>
                 <div>
-                  <span className="text-xs text-[#64748B]">Assigned Room</span>
+                  <span className="text-xs text-[#6B7280]">Assigned Room</span>
                   <div className="font-medium text-[#111827] mt-0.5">
                     {selectedEntry.roomName} ({selectedEntry.roomType})
                   </div>
@@ -359,7 +361,7 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
                 </div>
               )}
 
-              <div className="pt-3 border-t border-[#EEF2F6] flex flex-wrap gap-2 justify-end">
+              <div className="pt-3 border-t border-[#F3F4F6] flex flex-wrap gap-2 justify-end">
                 <button
                   type="button"
                   onClick={() => {
@@ -370,7 +372,7 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
                     setSelectedEntry(null);
                     onReportForResource(msg);
                   }}
-                  className="px-3 py-2 text-xs font-medium text-[#14284B] border border-[#CBD5E1] rounded-md hover:bg-[#F8FAFC] transition-colors"
+                  className="px-3 py-2 text-xs font-medium text-[#8A3A3A] border border-[#8A3A3A] bg-white rounded-md hover:bg-[#FBF6F6] transition-colors cursor-pointer"
                 >
                   Report Faculty Leave
                 </button>
@@ -381,7 +383,7 @@ export function TimetableView({ state, onReportForResource }: TimetableViewProps
                     setSelectedEntry(null);
                     onReportForResource(msg);
                   }}
-                  className="px-3 py-2 text-xs font-medium text-[#8C2332] border border-[#FECACA] bg-[#FEF2F2] rounded-md hover:bg-[#FEE2E2] transition-colors"
+                  className="px-3 py-2 text-xs font-medium text-white bg-[#8A3A3A] rounded-md hover:bg-[#722F2F] transition-colors cursor-pointer"
                 >
                   Report Room Outage
                 </button>

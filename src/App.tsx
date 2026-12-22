@@ -72,8 +72,8 @@ export default function App() {
 
   if (loading && !state) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F6FA] p-6">
-        <div className="flex flex-col items-center gap-3 text-[#14284B]">
+      <div className="min-h-screen flex items-center justify-center bg-[#F9FAFB] p-6">
+        <div className="flex flex-col items-center gap-3 text-[#8A3A3A]">
           <Loader2 className="w-7 h-7 animate-spin" aria-hidden="true" />
           <p className="text-sm font-medium">Loading ClassRescue timetable…</p>
         </div>
@@ -83,17 +83,17 @@ export default function App() {
 
   if (loadError || !state) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F6FA] p-6">
+      <div className="min-h-screen flex items-center justify-center bg-[#F9FAFB] p-6">
         <div className="max-w-md w-full bg-white border border-[#FECACA] rounded-lg p-6 text-center space-y-3">
           <AlertTriangle className="w-8 h-8 text-[#B91C1C] mx-auto" aria-hidden="true" />
-          <h1 className="font-display font-semibold text-[#14284B] text-lg">
+          <h1 className="font-display font-semibold text-[#8A3A3A] text-lg">
             Could not load timetable data
           </h1>
-          <p className="text-sm text-[#64748B]">{loadError || 'Unexpected server response.'}</p>
+          <p className="text-sm text-[#4B5563]">{loadError || 'Unexpected server response.'}</p>
           <button
             type="button"
             onClick={() => void loadState()}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#14284B] rounded-md hover:bg-[#1D3766]"
+            className="px-4 py-2 text-sm font-medium text-white bg-[#8A3A3A] rounded-md hover:bg-[#722F2F] transition-colors"
           >
             Retry Connection
           </button>
@@ -103,7 +103,19 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex bg-[#F4F6FA] text-[#111827]">
+    <div className="min-h-screen flex flex-col bg-[#F9FAFB] text-[#111827]">
+      <TopBar
+        activePage={activePage}
+        date={state.date}
+        onNavigate={setActivePage}
+        onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        onQuickReport={() => setActivePage('disruptions')}
+        onResetDemo={() => void handleResetDemo()}
+        isResetting={isResetting}
+        conflictCount={state.stats.conflictClassesCount}
+        notificationCount={state.notifications.length}
+      />
+
       <Sidebar
         activePage={activePage}
         onNavigate={setActivePage}
@@ -115,57 +127,47 @@ export default function App() {
         notificationCount={state.notifications.length}
       />
 
-      <div className="flex-1 flex flex-col min-w-0">
-        <TopBar
-          activePage={activePage}
-          date={state.date}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onQuickReport={() => setActivePage('disruptions')}
-        />
+      <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8 max-w-[1320px] w-full mx-auto">
+        {activePage === 'dashboard' && (
+          <DashboardView
+            state={state}
+            onNavigateTimetable={() => setActivePage('timetable')}
+            onNavigateHistory={() => setActivePage('notifications')}
+            onNavigateResources={() => setActivePage('resources')}
+            onQuickAnalyze={handleQuickAnalyze}
+          />
+        )}
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
-          {activePage === 'dashboard' && (
-            <DashboardView
-              state={state}
-              onNavigateTimetable={() => setActivePage('timetable')}
-              onNavigateHistory={() => setActivePage('notifications')}
-              onNavigateResources={() => setActivePage('resources')}
-              onQuickAnalyze={handleQuickAnalyze}
-            />
-          )}
+        {activePage === 'timetable' && (
+          <TimetableView
+            state={state}
+            onReportForResource={handleQuickAnalyze}
+          />
+        )}
 
-          {activePage === 'timetable' && (
-            <TimetableView
-              state={state}
-              onReportForResource={handleQuickAnalyze}
-            />
-          )}
+        {activePage === 'disruptions' && (
+          <DisruptionView
+            state={state}
+            prefillMessage={prefillDisruption}
+            onClearPrefill={() => setPrefillDisruption(null)}
+            onStateUpdated={handleStateUpdated}
+            onOpenNotifications={() => setActivePage('notifications')}
+          />
+        )}
 
-          {activePage === 'disruptions' && (
-            <DisruptionView
-              state={state}
-              prefillMessage={prefillDisruption}
-              onClearPrefill={() => setPrefillDisruption(null)}
-              onStateUpdated={handleStateUpdated}
-              onOpenNotifications={() => setActivePage('notifications')}
-            />
-          )}
+        {activePage === 'notifications' && (
+          <HistoryNotificationsView
+            state={state}
+            onGoToDisruptions={() => setActivePage('disruptions')}
+          />
+        )}
 
-          {activePage === 'notifications' && (
-            <HistoryNotificationsView
-              state={state}
-              onGoToDisruptions={() => setActivePage('disruptions')}
-            />
-          )}
+        {activePage === 'resources' && <ResourcesView state={state} />}
+      </main>
 
-          {activePage === 'resources' && <ResourcesView state={state} />}
-        </main>
-
-        <footer className="border-t border-[#E2E8F0] bg-white px-6 py-3.5 text-xs text-[#64748B] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span>ClassRescue · Smart College Timetable Management System</span>
-          <span>AIgnite 2026 Academic Portal</span>
-        </footer>
-      </div>
+      <footer className="border-t border-[#E5E7EB] bg-white px-4 py-4 text-center text-xs text-[#4B5563]">
+        © 2026–2027 ClassRescue · JSPM&apos;s Rajarshi Shahu College of Engineering, Pune
+      </footer>
 
       {/* Transient Feedback Toast */}
       {toast && (
@@ -187,7 +189,7 @@ export default function App() {
             type="button"
             aria-label="Dismiss notification"
             onClick={() => setToast(null)}
-            className="text-[#64748B] hover:text-[#111827] shrink-0"
+            className="text-[#6B7280] hover:text-[#111827] shrink-0"
           >
             <X className="w-3.5 h-3.5" />
           </button>

@@ -116,12 +116,12 @@ export function ResourcesView({ state }: ResourcesViewProps) {
   return (
     <div className="space-y-6">
       {/* Faculty Matrix */}
-      <section className="bg-white border border-[#DCE3EE] rounded-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#E2E8F0]">
-          <h2 className="font-display font-semibold text-[#14284B] text-base">
+      <section className="bg-white border border-[#E5E7EB] rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+        <div className="bg-[#8A3A3A] px-5 py-3">
+          <h2 className="font-display font-semibold text-white text-[15px]">
             Faculty Availability Matrix
           </h2>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-[11px] text-white/80 mt-0.5">
             ClassRescue strictly enforces explicit free periods recorded for each faculty member.
           </p>
         </div>
@@ -129,7 +129,7 @@ export function ResourcesView({ state }: ResourcesViewProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse min-w-[700px]">
             <thead>
-              <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569] font-semibold">
+              <tr className="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[#4B5563] font-semibold">
                 <th className="py-3 px-4 w-[220px]">Faculty Member</th>
                 <th className="py-3 px-4 w-[130px]">Recorded Free</th>
                 {SLOTS.map((slot) => (
@@ -174,12 +174,12 @@ export function ResourcesView({ state }: ResourcesViewProps) {
       </section>
 
       {/* Classrooms & Labs Matrix */}
-      <section className="bg-white border border-[#DCE3EE] rounded-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#E2E8F0]">
-          <h2 className="font-display font-semibold text-[#14284B] text-base">
+      <section className="bg-white border border-[#E5E7EB] rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+        <div className="bg-[#8A3A3A] px-5 py-3">
+          <h2 className="font-display font-semibold text-white text-[15px]">
             Classrooms &amp; Laboratories Matrix
           </h2>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-[11px] text-white/80 mt-0.5">
             Laboratory sessions can only be assigned to rooms designated as Laboratories.
           </p>
         </div>
@@ -187,7 +187,7 @@ export function ResourcesView({ state }: ResourcesViewProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse min-w-[700px]">
             <thead>
-              <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569] font-semibold">
+              <tr className="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[#4B5563] font-semibold">
                 <th className="py-3 px-4 w-[220px]">Room / Lab</th>
                 <th className="py-3 px-4 w-[130px]">Recorded Free</th>
                 {SLOTS.map((slot) => (
